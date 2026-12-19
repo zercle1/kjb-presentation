@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KJB — Intro</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+video{width:100vw;height:100vh;object-fit:contain;display:block;background:#000}
+</style></head>
+<body>
+<video src="kjb_intro.mp4" controls playsinline preload="auto"></video>
+<script>
+const v=document.querySelector('video');
+v.play().catch(()=>{});
+addEventListener('keydown',e=>{
+  if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause();}
+});
+</script>
+</body></html>
