@@ -4,13 +4,16 @@
 <title>KJB — Intro</title>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
+a.deck{position:fixed;right:28px;bottom:28px;padding:12px 20px;border-radius:999px;background:#c8102e;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;opacity:.9}
 video{width:100vw;height:100vh;object-fit:contain;display:block;background:#000}
 </style></head>
 <body>
 <video src="kjb_intro.mp4" controls playsinline preload="auto"></video>
+<a class="deck" href="../">Open the presentation →</a>
 <script>
 const v=document.querySelector('video');
 v.play().catch(()=>{});
+v.addEventListener('ended',()=>{location.href='../';});
 addEventListener('keydown',e=>{
   if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
   if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause();}
